@@ -6,7 +6,6 @@ import { siteConfig } from "@/lib/site-config";
 import { medicalClinicJsonLd } from "@/lib/medical-schema";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import NoticePopup from "@/components/NoticePopup";
 import "./globals.css";
 
 const pretendard = localFont({
@@ -78,7 +77,6 @@ export default function RootLayout({
             __html: JSON.stringify(medicalClinicJsonLd).replace(/</g, "\\u003c"),
           }}
         />
-        <NoticePopup />
         <Header />
         {children}
         <Footer />
