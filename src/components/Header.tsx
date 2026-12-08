@@ -28,6 +28,18 @@ const NAV_ITEMS = [
       { href: "/services#pricing", label: "비급여 진료비" },
     ],
   },
+  {
+    label: "질환정보",
+    href: "/conditions",
+    children: [
+      { href: "/conditions", label: "질환정보 전체" },
+      { href: "/conditions/lumbar-disc", label: "허리디스크" },
+      { href: "/conditions/spinal-stenosis", label: "척추관협착증" },
+      { href: "/conditions/cervical-disc", label: "목디스크" },
+      { href: "/conditions/shoulder-pain", label: "어깨통증" },
+      { href: "/conditions/knee-pain", label: "무릎통증" },
+    ],
+  },
   { href: "/#location", label: "오시는길" },
   { href: "/#booking", label: "예약안내" },
 ] as const;

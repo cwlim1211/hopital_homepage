@@ -1,11 +1,18 @@
 import Image from "next/image";
-import { Bone, CheckCircle2, Star } from "lucide-react";
+import Link from "next/link";
+import { Bone, CheckCircle2, ChevronRight, Star } from "lucide-react";
 
 const INDICATIONS = [
   "목, 허리 디스크(추간판 탈출증)로 인한 방사통",
   "척추관협착증으로 인한 다리 저림, 힘빠짐",
   "척추 시술, 수술 후에도 지속되는 통증",
   "급성 요통, 경추통으로 일상생활이 어려운 경우",
+];
+
+const RELATED_CONDITIONS = [
+  { href: "/conditions/lumbar-disc", label: "허리디스크 자세히 보기" },
+  { href: "/conditions/spinal-stenosis", label: "척추관협착증 자세히 보기" },
+  { href: "/conditions/cervical-disc", label: "목디스크 자세히 보기" },
 ];
 
 export default function NerveBlock() {
@@ -49,7 +56,20 @@ export default function NerveBlock() {
             </ul>
           </div>
 
-          <div className="mt-8 rounded-2xl bg-bg-soft p-6">
+          <div className="mt-6 flex flex-wrap gap-2.5">
+            {RELATED_CONDITIONS.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="inline-flex items-center gap-1 rounded-full border border-primary/30 px-3.5 py-1.5 text-[0.82rem] font-semibold text-primary transition-colors hover:bg-primary-tint"
+              >
+                {item.label}
+                <ChevronRight size={13} aria-hidden="true" />
+              </Link>
+            ))}
+          </div>
+
+          <div className="mt-6 rounded-2xl bg-bg-soft p-6">
             <div className="flex items-center gap-2 text-[1.02rem] font-bold text-primary">
               <Star size={20} aria-hidden="true" />
               화이팅의 기준
