@@ -23,9 +23,9 @@ const notoSerifKr = Noto_Serif_KR({
   display: "swap",
 });
 
-const title = "청량리 통증의학과 · 신경차단술 · 척추관절 주사치료 | 화이팅통증의학과";
+const title = "화이팅마취통증의학과의원 청량리점 | 영상유도 신경차단술·척추관절 주사치료";
 const description =
-  "서울 동대문구 청량리역 인근 통증의학과, 화이팅통증의학과의원 청량리점입니다. 영상유도 신경차단술과 초음파 유도 척추관절 주사치료로 허리디스크, 척추관협착증 등 통증의 원인을 정확히 진단하고 맞춤 치료를 안내합니다.";
+  "화이팅마취통증의학과의원(화이팅통증의학과의원 청량리점)은 서울 동대문구 청량리역 인근 통증의학과입니다. 영상유도 신경차단술과 초음파 유도 척추관절 주사치료로 허리디스크, 척추관협착증 등 통증의 원인을 정확히 진단하고 맞춤 치료를 안내합니다.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.siteUrl),
@@ -46,7 +46,7 @@ export const metadata: Metadata = {
     title,
     description,
     url: siteConfig.siteUrl,
-    siteName: siteConfig.name,
+    siteName: siteConfig.legalName,
     locale: "ko_KR",
     type: "website",
     images: [

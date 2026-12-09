@@ -16,6 +16,7 @@ export default function Footer() {
               className="h-20 w-auto"
             />
             <div className="mt-4 space-y-1 text-[0.9rem] leading-relaxed text-ink-soft">
+              <p>상호명(보건소 등록) {siteConfig.legalName}</p>
               <p>
                 {siteConfig.address} {siteConfig.addressDetail}
               </p>

@@ -2,6 +2,9 @@
 export const siteConfig = {
   siteUrl: "https://www.fightingpain.co.kr",
   name: "화이팅통증의학과의원",
+  // 보건소 등록 정식 의료기관 명칭. siteConfig.name은 사이트 전반에서 써온 약칭이므로 그대로 두고,
+  // 공식 명칭이 필요한 title/메타데이터/구조화 데이터/하단 사업자 정보에서만 이 값을 사용한다.
+  legalName: "화이팅마취통증의학과의원",
   nameEn: "Fighting! Pain Clinic",
   phone: "02-960-7585",
   phoneTel: "tel:02-960-7585",

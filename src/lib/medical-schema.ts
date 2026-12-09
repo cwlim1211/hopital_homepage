@@ -9,6 +9,19 @@ const PHYSICIAN_ID = `${siteConfig.siteUrl}/#physician-director`;
 const CHEONGNYANGNI_ID = `${siteConfig.siteUrl}/#clinic-cheongnyangni`;
 const GWANGHWAMUN_ID = `${siteConfig.siteUrl}/#clinic-gwanghwamun`;
 const YEOKSAM_ID = `${siteConfig.siteUrl}/#clinic-yeoksam`;
+const WEBSITE_ID = `${siteConfig.siteUrl}/#website`;
+
+// 보건소 등록 정식 명칭(legalName)과 함께, 그동안 홈페이지·네이버 블로그 등에서
+// 써온 약칭들을 alternateName으로 등록해 검색엔진/AI가 동일 기관으로 인식하도록 한다.
+const CHEONGNYANGNI_ALTERNATE_NAMES = [
+  "화이팅마취통증의학과의원 청량리점",
+  "화이팅마취통증의학과의원 청량리역",
+  "화이팅통증의학과의원 청량리점",
+  "화이팅통증의학과 청량리점",
+  "화이팅통증의학과",
+  "화이팅통증",
+  siteConfig.nameEn,
+];
 
 // 대표원장 — About 섹션(학력/경력/수상/학회활동)에 실제 표시되는 내용만 반영.
 const physicianJsonLd = {
@@ -35,8 +48,9 @@ const physicianJsonLd = {
 const cheongnyangniJsonLd = {
   "@type": "MedicalClinic",
   "@id": CHEONGNYANGNI_ID,
-  name: `${siteConfig.name} 청량리점`,
-  alternateName: siteConfig.nameEn,
+  name: siteConfig.legalName,
+  legalName: siteConfig.legalName,
+  alternateName: CHEONGNYANGNI_ALTERNATE_NAMES,
   url: siteConfig.siteUrl,
   logo: `${siteConfig.siteUrl}/logo.png`,
   image: `${siteConfig.siteUrl}/hero-photo.png`,
@@ -53,7 +67,14 @@ const cheongnyangniJsonLd = {
   medicalSpecialty: ["Anesthesia", "Musculoskeletal"],
   isAcceptingNewPatients: true,
   employee: { "@id": PHYSICIAN_ID },
-  sameAs: [siteConfig.naverBlogUrl, siteConfig.naverTvUrl, siteConfig.youtubeUrl],
+  // 실제 확인된 링크만 등록: 네이버 플레이스(지도 엔트리)·네이버 블로그·네이버TV·유튜브.
+  // 구글 지도/카카오맵 URL은 현재 사이트에 검증된 값이 없어 임의로 추가하지 않는다.
+  sameAs: [
+    siteConfig.naverMapSearchUrl,
+    siteConfig.naverBlogUrl,
+    siteConfig.naverTvUrl,
+    siteConfig.youtubeUrl,
+  ],
   openingHoursSpecification: [
     {
       "@type": "OpeningHoursSpecification",
@@ -120,9 +141,26 @@ const yeoksamJsonLd = {
   medicalSpecialty: "Musculoskeletal",
 };
 
+// 사이트(웹사이트) 자체에 대한 구조화 데이터 — 검색엔진/AI가 도메인과 병원명을 함께 연결하도록 한다.
+const websiteJsonLd = {
+  "@type": "WebSite",
+  "@id": WEBSITE_ID,
+  url: siteConfig.siteUrl,
+  name: siteConfig.legalName,
+  alternateName: CHEONGNYANGNI_ALTERNATE_NAMES,
+  inLanguage: "ko-KR",
+  publisher: { "@id": CHEONGNYANGNI_ID },
+};
+
 // 이 사이트(www.fightingpain.co.kr)는 청량리점을 대표하므로 해당 엔티티가 주 노드이며,
 // 광화문점·화이팅정형외과는 "서로 다른 의료기관"임을 명확히 하기 위해 고유 @id로만 함께 선언한다.
 export const medicalClinicJsonLd = {
   "@context": "https://schema.org",
-  "@graph": [cheongnyangniJsonLd, physicianJsonLd, gwanghwamunJsonLd, yeoksamJsonLd],
+  "@graph": [
+    cheongnyangniJsonLd,
+    physicianJsonLd,
+    gwanghwamunJsonLd,
+    yeoksamJsonLd,
+    websiteJsonLd,
+  ],
 };
