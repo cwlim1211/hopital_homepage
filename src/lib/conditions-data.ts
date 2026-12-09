@@ -31,11 +31,14 @@ export type ConditionData = {
   faqs: { question: string; answer: string }[];
   /** 서로 연결할 관련 질환/치료 페이지 slug */
   relatedConditionSlugs: string[];
+  /** 이 페이지 콘텐츠가 실제로 마지막 수정된 날짜 (sitemap lastmod용, 콘텐츠 변경 시 직접 갱신) */
+  lastModified: string;
 };
 
 export const CONDITIONS: ConditionData[] = [
   {
     slug: "lumbar-disc",
+    lastModified: "2026-12-08",
     name: "허리디스크",
     fullName: "허리디스크(요추 추간판 탈출증)",
     title: "허리디스크(요추 추간판 탈출증) | 청량리 마취통증의학과 화이팅통증의학과의원",
@@ -82,6 +85,7 @@ export const CONDITIONS: ConditionData[] = [
   },
   {
     slug: "spinal-stenosis",
+    lastModified: "2026-12-08",
     name: "척추관협착증",
     fullName: "척추관협착증",
     title: "척추관협착증 | 청량리 마취통증의학과 화이팅통증의학과의원",
@@ -127,6 +131,7 @@ export const CONDITIONS: ConditionData[] = [
   },
   {
     slug: "cervical-disc",
+    lastModified: "2026-12-08",
     name: "목디스크",
     fullName: "목디스크(경추 추간판 탈출증)",
     title: "목디스크(경추 추간판 탈출증) | 청량리 마취통증의학과 화이팅통증의학과의원",
@@ -173,6 +178,7 @@ export const CONDITIONS: ConditionData[] = [
   },
   {
     slug: "shoulder-pain",
+    lastModified: "2026-12-08",
     name: "어깨통증",
     fullName: "어깨통증(오십견 · 회전근개 질환 등)",
     title: "어깨통증(오십견 · 회전근개 질환) | 청량리 마취통증의학과 화이팅통증의학과의원",
@@ -218,6 +224,7 @@ export const CONDITIONS: ConditionData[] = [
   },
   {
     slug: "knee-pain",
+    lastModified: "2026-12-08",
     name: "무릎통증",
     fullName: "무릎통증(퇴행성 관절염 등)",
     title: "무릎통증(퇴행성 관절염) | 청량리 마취통증의학과 화이팅통증의학과의원",
