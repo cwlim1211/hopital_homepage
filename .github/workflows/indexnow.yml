@@ -1,0 +1,43 @@
+name: IndexNow submit
+
+# Vercel이 GitHub에 올리는 deployment_status 이벤트를 받아서 실행한다.
+# "Production" 환경의 배포가 "success" 상태일 때만 돌아가므로,
+# 개발/프리뷰 배포에서는 실행되지 않는다(요구사항 1, 6).
+on:
+  deployment_status:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  submit:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.deployment_status.state == 'success' &&
+       (github.event.deployment.environment == 'Production' ||
+        github.event.deployment.environment == 'production'))
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      # 지난 실행 때 제출한 URL 목록(.indexnow-state.json)을 복원한다.
+      # 이게 있어야 "바뀐 URL만" 골라낼 수 있다 (요구사항 2, 3).
+      - name: Restore previous submission state
+        uses: actions/cache@v4
+        with:
+          path: .indexnow-state.json
+          key: indexnow-state-${{ github.run_id }}
+          restore-keys: |
+            indexnow-state-
+
+      # 운영 도메인(www.fightingpain.co.kr)의 실제 sitemap.xml만 읽는다 (요구사항 4).
+      # 실패해도 이 잡만 빨갛게 표시될 뿐 사이트 운영에는 영향이 없다 (요구사항 7).
+      - name: Submit changed URLs to IndexNow
+        run: node scripts/indexnow-submit.mjs
