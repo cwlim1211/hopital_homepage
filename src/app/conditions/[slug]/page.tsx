@@ -33,7 +33,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: condition.title,
       description: condition.description,
       url,
-      siteName: siteConfig.name,
+      siteName: siteConfig.legalNameWithBranch,
       locale: "ko_KR",
       type: "article",
       images: [

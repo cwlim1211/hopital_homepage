@@ -10,7 +10,7 @@ export default function Footer() {
           <div>
             <Image
               src="/logo.png"
-              alt={`${siteConfig.name} 로고`}
+              alt={`${siteConfig.legalNameWithBranch} 로고`}
               width={2164}
               height={726}
               className="h-20 w-auto"
@@ -37,7 +37,7 @@ export default function Footer() {
         </div>
 
         <p className="mt-8 border-t border-border pt-6 text-[0.85rem] text-ink-soft">
-          © {new Date().getFullYear()} {siteConfig.name}. All rights reserved.
+          © {new Date().getFullYear()} {siteConfig.legalNameWithBranch}. All rights reserved.
         </p>
       </div>
     </footer>

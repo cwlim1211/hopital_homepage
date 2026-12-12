@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     title,
     description,
     url: `${siteConfig.siteUrl}/conditions`,
-    siteName: siteConfig.name,
+    siteName: siteConfig.legalNameWithBranch,
     locale: "ko_KR",
     type: "website",
   },

@@ -95,7 +95,7 @@ export default function Hero() {
             <div className="relative aspect-[798/880] w-full">
               <Image
                 src="/hero-photo.png"
-                alt={`${siteConfig.name} 대표원장 ${siteConfig.directorName}`}
+                alt={`${siteConfig.legalNameWithBranch} 대표원장 ${siteConfig.directorName}`}
                 fill
                 sizes="(min-width: 768px) 45vw, 90vw"
                 className="object-cover"

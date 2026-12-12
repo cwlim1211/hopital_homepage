@@ -83,11 +83,11 @@ export default function Header() {
         <Link
           href="/#top"
           className="flex shrink-0 items-center gap-2 py-2"
-          aria-label={`${siteConfig.name} 홈으로 이동`}
+          aria-label={`${siteConfig.legalNameWithBranch} 홈으로 이동`}
         >
           <Image
             src="/logo.png"
-            alt={`${siteConfig.name} 로고`}
+            alt={`${siteConfig.legalNameWithBranch} 로고`}
             width={2164}
             height={726}
             priority

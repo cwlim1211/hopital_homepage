@@ -46,7 +46,7 @@ export const metadata: Metadata = {
     title,
     description,
     url: siteConfig.siteUrl,
-    siteName: siteConfig.legalName,
+    siteName: siteConfig.legalNameWithBranch,
     locale: "ko_KR",
     type: "website",
     images: [
@@ -54,7 +54,7 @@ export const metadata: Metadata = {
         url: "/hero-photo.png",
         width: 1200,
         height: 630,
-        alt: siteConfig.name,
+        alt: siteConfig.legalNameWithBranch,
       },
     ],
   },

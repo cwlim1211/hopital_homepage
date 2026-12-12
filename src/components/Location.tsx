@@ -23,7 +23,7 @@ export default function Location() {
           >
             <Image
               src="/map.png"
-              alt={`${siteConfig.name} 위치 약도 — ${siteConfig.address} ${siteConfig.addressDetail}`}
+              alt={`${siteConfig.legalNameWithBranch} 위치 약도 — ${siteConfig.address} ${siteConfig.addressDetail}`}
               fill
               sizes="(min-width: 1024px) 60vw, 100vw"
               className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"

@@ -1,5 +1,6 @@
 import { siteConfig } from "./site-config";
 import type { ConditionData } from "./conditions-data";
+import { CHEONGNYANGNI_ID, PHYSICIAN_ID } from "./medical-schema";
 
 const PUBLISHED_DATE = "2026-11-03";
 
@@ -16,10 +17,15 @@ export function buildConditionJsonLd(condition: ConditionData) {
     description: condition.description,
     inLanguage: "ko-KR",
     lastReviewed: PUBLISHED_DATE,
+    // reviewedBy/publisher는 layout.tsx의 MedicalClinic JSON-LD에 이미 정의된
+    // 동일 엔티티를 @id로 참조한다(명칭이 페이지마다 다르게 적히는 충돌 방지).
+    // 이 페이지만 단독으로 크롤링되는 경우에도 식별이 되도록 핵심 속성(name 등)은
+    // siteConfig에서 그대로 가져와 함께 적어준다 — 값 자체는 완전히 같은 한 곳에서
+    // 나오므로 같은 엔티티를 가리키는 데 문제가 없다.
     reviewedBy: {
+      "@id": PHYSICIAN_ID,
       "@type": "Physician",
       name: siteConfig.directorName,
-      medicalSpecialty: "Anesthesia",
     },
     about: {
       "@type": condition.schemaType,
@@ -31,8 +37,9 @@ export function buildConditionJsonLd(condition: ConditionData) {
       audienceType: "Patient",
     },
     publisher: {
+      "@id": CHEONGNYANGNI_ID,
       "@type": "MedicalClinic",
-      name: `${siteConfig.name} 청량리점`,
+      name: siteConfig.legalName,
       url: siteConfig.siteUrl,
     },
     breadcrumb: {

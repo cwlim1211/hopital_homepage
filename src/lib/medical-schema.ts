@@ -5,8 +5,9 @@ import { siteConfig } from "./site-config";
 // 전화번호·사업자등록번호가 확인되지 않은 관계사는 해당 필드를 비워둔다.
 // 평점, 후기, 치료 효과 보장 등 의료광고법상 문제될 수 있는 정보는 포함하지 않는다.
 
-const PHYSICIAN_ID = `${siteConfig.siteUrl}/#physician-director`;
-const CHEONGNYANGNI_ID = `${siteConfig.siteUrl}/#clinic-cheongnyangni`;
+// 다른 페이지(질환 안내 등)의 JSON-LD에서도 같은 엔티티를 @id로 재사용할 수 있도록 export한다.
+export const PHYSICIAN_ID = `${siteConfig.siteUrl}/#physician-director`;
+export const CHEONGNYANGNI_ID = `${siteConfig.siteUrl}/#clinic-cheongnyangni`;
 const GWANGHWAMUN_ID = `${siteConfig.siteUrl}/#clinic-gwanghwamun`;
 const YEOKSAM_ID = `${siteConfig.siteUrl}/#clinic-yeoksam`;
 const WEBSITE_ID = `${siteConfig.siteUrl}/#website`;
@@ -45,6 +46,12 @@ const physicianJsonLd = {
 
 // 화이팅통증의학과의원 청량리점 — 이 도메인(www.fightingpain.co.kr)이 실제로 대표하는 지점.
 // 전화번호·사업자등록번호·진료시간 등은 사이트에 표시된 값 그대로 사용.
+//
+// name/legalName은 보건소 등록 상호명 그대로("화이팅마취통증의학과의원", 지점명 없이) 둔다.
+// 아래 websiteJsonLd.name은 "이 웹사이트" 자체의 이름이라 지점명을 붙인
+// "화이팅마취통증의학과의원 청량리점"을 쓰는데, 서로 가리키는 대상(법인 상호 vs 웹사이트)이
+// 달라 값이 다른 것이지 충돌이 아니다 — 지점명이 붙은 전체 표기는 이 엔티티의
+// alternateName에도 포함되어 있어 두 값이 같은 기관을 가리킨다는 점은 그대로 드러난다.
 const cheongnyangniJsonLd = {
   "@type": "MedicalClinic",
   "@id": CHEONGNYANGNI_ID,
@@ -142,12 +149,16 @@ const yeoksamJsonLd = {
 };
 
 // 사이트(웹사이트) 자체에 대한 구조화 데이터 — 검색엔진/AI가 도메인과 병원명을 함께 연결하도록 한다.
+// name은 이 사이트가 실제로 대표하는 "청량리점"까지 명시한 공식 명칭(og:site_name과 동일 값)으로 두고,
+// alternateName에서는 그 값과 중복되지 않도록 걸러낸다(요구사항: 중복/충돌 메타데이터 방지).
 const websiteJsonLd = {
   "@type": "WebSite",
   "@id": WEBSITE_ID,
   url: siteConfig.siteUrl,
-  name: siteConfig.legalName,
-  alternateName: CHEONGNYANGNI_ALTERNATE_NAMES,
+  name: siteConfig.legalNameWithBranch,
+  alternateName: CHEONGNYANGNI_ALTERNATE_NAMES.filter(
+    (n) => n !== siteConfig.legalNameWithBranch
+  ),
   inLanguage: "ko-KR",
   publisher: { "@id": CHEONGNYANGNI_ID },
 };

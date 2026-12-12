@@ -105,7 +105,7 @@ export default function About() {
           <div className="overflow-hidden rounded-2xl bg-bg-soft">
             <Image
               src="/director.png"
-              alt={`${siteConfig.name} 대표원장 ${siteConfig.directorName}`}
+              alt={`${siteConfig.legalNameWithBranch} 대표원장 ${siteConfig.directorName}`}
               width={1448}
               height={1086}
               className="aspect-[4/5] w-full object-cover"
